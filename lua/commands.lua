@@ -10,6 +10,16 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   desc = 'highlight on yank',
 })
 
+if vim.fn.has 'nvim-0.13' == 1 then
+  vim.api.nvim_create_autocmd('TextPutPost', {
+    group = vim.api.nvim_create_augroup('HighlightOnPut', { clear = true }),
+    callback = function()
+      vim.hl.hl_op { timeout = 230, higroup = 'FloatShadow' }
+    end,
+    desc = 'highlight on yank',
+  })
+end
+
 vim.api.nvim_create_autocmd('BufReadPost', {
   group = vim.api.nvim_create_augroup('GotoLastLoc', { clear = true }),
   callback = function()
