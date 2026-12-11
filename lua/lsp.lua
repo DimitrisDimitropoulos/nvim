@@ -106,7 +106,7 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.api.nvim_create_autocmd('InsertEnter', {
         group = inlay_hints_group,
         desc = 'Enable inlay hints',
-        buffer = args.buf,
+        buf = args.buf,
         callback = function()
           vim.lsp.inlay_hint.enable(false, { bufnr = args.buf })
         end,
@@ -114,35 +114,34 @@ vim.api.nvim_create_autocmd('LspAttach', {
       vim.api.nvim_create_autocmd('InsertLeave', {
         group = inlay_hints_group,
         desc = 'Disable inlay hints',
-        buffer = args.buf,
+        buf = args.buf,
         callback = function()
           vim.lsp.inlay_hint.enable(true, { bufnr = args.buf })
         end,
       })
     end
 
-    -- works on 0.10.3 but multiple clients is now well supported, therefore use it only on 0.11.X
     if client:supports_method 'textDocument/documentHighlight' then
       local doc_hl = vim.api.nvim_create_augroup('DocumentHighlight' .. tostring(args.buf), { clear = false })
       vim.api.nvim_create_autocmd({ 'CursorHold', 'InsertLeave' }, {
         group = doc_hl,
         desc = 'Highlight references under the cursor',
-        buffer = args.buf,
+        buf = args.buf,
         callback = vim.lsp.buf.document_highlight,
       })
       vim.api.nvim_create_autocmd({ 'CursorMoved', 'InsertEnter', 'BufLeave' }, {
         group = doc_hl,
         desc = 'Clear highlight references',
-        buffer = args.buf,
+        buf = args.buf,
         callback = vim.lsp.buf.clear_references,
       })
       vim.api.nvim_create_autocmd('LspDetach', {
         group = doc_hl,
-        buffer = args.buf,
+        buf = args.buf,
         callback = function(ev)
           vim.lsp.buf.clear_references()
           if ev.data.client_id == client.id then
-            vim.api.nvim_clear_autocmds { group = doc_hl, buffer = args.buf }
+            vim.api.nvim_clear_autocmds { group = doc_hl, buf = args.buf }
           end
         end,
       })

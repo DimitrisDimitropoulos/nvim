@@ -133,7 +133,7 @@ local function dependency_graph()
   client:exec_cmd({
     title = 'Dependency Graph',
     command = 'texlab.showDependencyGraph',
-    arguments = { { uri = vim.uri_from_bufnr(bufnr) } },
+    arguments = { { uri = vim.uri.from_buf(bufnr) } },
   }, { bufnr = bufnr }, function(err, result)
     if err then
       return vim.notify(err.code .. ': ' .. err.message, vim.log.levels.ERROR)
@@ -154,11 +154,7 @@ local function dependency_graph()
     vim.bo[new_bufnr].bufhidden = 'wipe'
     vim.bo[new_bufnr].buflisted = true
     -- Adjust split height and add keymap to quit the split
-    if vim.fn.has 'nvim-0.13' == 1 then
-      vim.api.nvim_win_resize(0, -1, math.min(#lines, 15))
-    else
-      vim.api.nvim_win_set_height(0, math.min(#lines, 15))
-    end
+    vim.api.nvim_win_resize(0, -1, math.min(#lines, 15))
     vim.keymap.set('n', 'q', '<cmd>q<CR>', { noremap = true, silent = true, buffer = new_bufnr })
     vim.keymap.set('n', 'P', function()
       vim.notify(result, vim.log.levels.INFO)

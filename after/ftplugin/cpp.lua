@@ -31,7 +31,7 @@ local function mem_handler(err, result)
   vim.bo[bufnr].modifiable = false
   vim.bo[bufnr].buftype = 'nofile'
   vim.bo[bufnr].bufhidden = 'wipe'
-  vim.api.nvim_win_set_height(0, math.min(#lines, 20))
+  vim.api.nvim_win_resize(0, -1, math.min(#lines, 20))
   vim.keymap.set('n', 'q', '<cmd>q<CR>', { noremap = true, silent = true, buffer = bufnr })
 end
 
@@ -84,7 +84,7 @@ local function hier_handler(err, TypeHierarchyItem, _)
   vim.bo[bufnr].buftype = 'nofile'
   vim.bo[bufnr].bufhidden = 'wipe'
   vim.bo[bufnr].buflisted = true
-  vim.api.nvim_win_set_height(0, math.min(#lines, 15))
+  vim.api.nvim_win_resize(0, -1, math.min(#lines, 15))
   vim.keymap.set('n', 'q', '<cmd>q<CR>', { noremap = true, silent = true, buffer = bufnr })
 end
 
@@ -96,7 +96,7 @@ local function type_hierarchy()
   end
   local pos = vim.api.nvim_win_get_cursor(0)
   clangd_client:request('textDocument/typeHierarchy', {
-    textDocument = { uri = vim.uri_from_bufnr(0) },
+    textDocument = { uri = vim.uri.from_buf(0) },
     position = { line = pos[1] - 1, character = pos[2] },
     resolve = 3,
     direction = 2,

@@ -45,7 +45,6 @@ end
 ---@return table completion_results A table containing completion results formatted for LSP
 local function process_snippets(snips, desc)
   local snippets_table = {}
-  local snippet_descs = {}
   local completion_results = {
     isIncomplete = false,
     items = {},
@@ -65,14 +64,12 @@ local function process_snippets(snips, desc)
     -- Add each prefix-body pair to the table
     for _, prefix in ipairs(prefixes) do
       snippets_table[prefix] = body
-      snippet_descs[prefix] = v.description or '-'
     end
   end
   -- Transform the snippets_table into completion_results
   for label, insertText in pairs(snippets_table) do
-    local long_desc = vim.fn.has 'nvim-0.11' ~= 1
     table.insert(completion_results.items, {
-      detail = tostring(desc) .. (long_desc and ('|' .. tostring(snippet_descs[label])) or ''),
+      detail = tostring(desc),
       label = label,
       kind = vim.lsp.protocol.CompletionItemKind['Snippet'],
       documentation = {

@@ -1,11 +1,11 @@
 # ✨ Custom Neovim config
 
-A personal Neovim config for **Neovim 0.12+**. The focus is a bare-bones UI that
+A personal Neovim config for **Neovim 0.13+**. The focus is a bare-bones UI that
 leans on native features, supplemented by a small set of plugins, to deliver a
 classic editing experience with a modern touch.
 
 > [!IMPORTANT]
-> Requires Neovim 0.12 or newer (built on the native `vim.pack` API).
+> Requires Neovim 0.13 or newer (built on the native `vim.pack` API).
 >
 > Most features work without the optional tools below. The exception is
 > `mini.pick`, whose file and grep pickers need `ripgrep` or `fd`.
@@ -28,7 +28,7 @@ classic editing experience with a modern touch.
 
 ## ⚒️ Features
 
-1. Built on the native `vim.pack` plugin manager (Neovim 0.12+) with a custom lazy-loader (`lua/lloader.lua`)
+1. Built on the native `vim.pack` plugin manager (Neovim 0.13+) with a custom lazy-loader (`lua/lloader.lua`)
 2. Heavy use of native features: `vim.lsp.completion`, `vim.lsp.inline_completion`, and `vim.snippet`
 3. Custom JSON snippets in `snippets/`, compatible with VS Code-style snippet formats and loaded through native `vim.snippet`
 4. Greek and English spell checking by default, with a custom `vim.ui.select` picker for suggestions
