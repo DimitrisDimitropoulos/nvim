@@ -62,8 +62,9 @@ vim.api.nvim_create_autocmd('LspAttach', {
     end
 
     if client:supports_method 'textDocument/foldingRange' then
-      local win = vim.api.nvim_get_current_win()
-      vim.wo[win][0].foldexpr = 'v:lua.vim.lsp.foldexpr()'
+      local win = args.win or vim.api.nvim_get_current_win()
+      vim.wo[win][0].foldexpr = vim.lsp.foldexpr
+      vim.wo[win][0].foldtext = vim.lsp.foldtext
     end
 
     if client:supports_method 'textDocument/onTypeFormatting' then
