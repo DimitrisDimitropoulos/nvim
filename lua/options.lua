@@ -69,7 +69,7 @@ if vim.fn.executable 'rg' == 1 then
   if vim.fn.executable 'fzf' == 1 then
     --- @param file string The pattern to search for.
     --- @return string[] A list of found file paths. Returns an empty list on error.
-    function FindFunc(file)
+    local function find_func(file)
       -- Add `--path-separator /` to rg for cross-platform consistency
       local cmd = 'rg --files --color=never --hidden --path-separator / --glob "!**/.git/*" --glob "!**/build/*" | fzf --filter="'
         .. file
@@ -86,7 +86,7 @@ if vim.fn.executable 'rg' == 1 then
       end
       return clean_results
     end
-    o.findfunc = 'v:lua.FindFunc'
+    o.findfunc = find_func
   end
 end
 
