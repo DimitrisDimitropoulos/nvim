@@ -4,9 +4,7 @@ vim.keymap.set('n', '<leader>bd', function()
   vim.cmd 'bd'
 end, { noremap = true, desc = 'delete buffer' })
 
-for _, arrow in ipairs { '<Up>', '<Down>', '<Left>', '<Right>' } do
-  vim.keymap.set({ 'n', 'x', 'c' }, arrow, '')
-end
+vim.keymap.set({ 'n', 'x', 'c' }, { '<Up>', '<Down>', '<Left>', '<Right>' }, '')
 
 vim.keymap.set('n', '<leader>mm', function()
   vim.cmd 'make'
